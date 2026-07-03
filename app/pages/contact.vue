@@ -96,17 +96,54 @@ const contactInfo = [
   {
     icon: 'i-lucide-map-pin',
     title: 'Visit Us',
-    details: ['Shop #F1 Sovereign Center, Mandeville, Manchester, Jamaica', 'Shop 13 Reliance Center, Mandeville, Manchester, Jamaica']
+    details: [
+      {
+        name: 'Sovereign Center',
+        address: 'Shop #F1 Sovereign Center, Mandeville, Manchester, Jamaica',
+        phone: '+1 (876) 208-1629',
+        phoneHref: '+18762081629'
+      },
+      {
+        name: 'Reliance Center (Bankhouse Mall)',
+        address: 'Shop #13 Reliance Center, Mandeville, Manchester, Jamaica',
+        phone: '+1 (876) 253-1007',
+        phoneHref: '+18762531007'
+      }
+    ]
   },
-  {
-    icon: 'i-lucide-phone',
-    title: 'Call Us',
-    details: ['+1 (876) 208-1629 / 253-1007', 'Mon-Sat: 9AM - 7PM']
-  },
+
   {
     icon: 'i-lucide-mail',
     title: 'Email Us',
     details: ['techtronlive@gmail.com', 'techtronliverepairs@gmail.com']
+  }
+]
+
+const businessHours = [
+  {
+    name: 'Sovereign Center',
+    weekdays: { label: 'Monday - Saturday', time: '8:30 AM - 7:00 PM' },
+    sunday: { label: 'Sunday', time: '10:00 AM - 5:30 PM' }
+  },
+  {
+    name: 'Reliance Center (Bankhouse Mall)',
+    weekdays: { label: 'Monday - Saturday', time: '8:30 AM - 7:00 PM' },
+    sunday: { label: 'Sunday', time: 'Closed' }
+  }
+]
+
+const branchLocations = [
+  {
+    name: 'Sovereign Center',
+    label: 'Sovereign Center',
+    href: 'https://maps.app.goo.gl/mLfZ2LyuwHgkVYmt7', // add actual Google Maps link
+    bg: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 240%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233b82f6%22/%3E%3Cstop offset=%221%22 stop-color=%22%232d6eea%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22240%22 rx=%2232%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M96 96c16-48 72-72 120-56 42 14 70 58 56 100-10 32-38 52-68 58-38 8-76-6-100-38-8-10-12-20-8-28z%22 fill=%22%23fff%22 fill-opacity=%22.08%22/%3E%3Cpath d=%22M132 96a28 28 0 1 1 56 0c0 16-12 32-28 44-16-12-28-28-28-44Z%22 fill=%22%23fff%22 fill-opacity=%22.18%22/%3E%3Cpath d=%22M140 96a20 20 0 1 1 40 0c0 12-9 23-20 32-11-9-20-20-20-32Z%22 fill=%22%23fff%22/%3E%3C/svg%3E'
+  },
+  {
+    name: 'Reliance Center',
+    label: 'Reliance Center (Bankhouse Mall)',
+    href: 'https://maps.app.goo.gl/jJ8QJ6oGnhsiWPf6A', // add actual Google Maps link
+    bg: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 240%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233b82f6%22/%3E%3Cstop offset=%221%22 stop-color=%22%232d6eea%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22240%22 rx=%2232%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M96 96c16-48 72-72 120-56 42 14 70 58 56 100-10 32-38 52-68 58-38 8-76-6-100-38-8-10-12-20-8-28z%22 fill=%22%23fff%22 fill-opacity=%22.08%22/%3E%3Cpath d=%22M132 96a28 28 0 1 1 56 0c0 16-12 32-28 44-16-12-28-28-28-44Z%22 fill=%22%23fff%22 fill-opacity=%22.18%22/%3E%3Cpath d=%22M140 96a20 20 0 1 1 40 0c0 12-9 23-20 32-11-9-20-20-20-32Z%22 fill=%22%23fff%22/%3E%3C/svg%3E'
   }
 ]
 
@@ -168,18 +205,32 @@ function toggleFaq(index: number) {
                 :key="info.title"
                 class="flex gap-4"
               >
-                <div class="w-12 h-12 bg-red-600/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div class="w-12 h-12 bg-red-600/10 rounded-lg flex items-center justify-center shrink-0">
                   <UIcon :name="info.icon" class="size-6 text-red-500" />
                 </div>
                 <div>
                   <h3 class="text-neutral-800 font-semibold mb-1">{{ info.title }}</h3>
-                  <p 
-                    v-for="detail in info.details" 
-                    :key="detail"
-                    class="text-neutral-600 text-sm"
-                  >
-                    {{ detail }}
-                  </p>
+                  <!-- Visit Us: render structured address + phone -->
+                  <template v-if="info.title === 'Visit Us'">
+                    <div v-for="place in info.details" :key="place.name" class="mb-4">
+                      <div class="text-neutral-800 font-medium">{{ place.name }}</div>
+                      <div class="text-neutral-600 text-sm">{{ place.address }}</div>
+                      <div class="text-neutral-600 text-sm">
+                        <a :href="`tel:${place.phoneHref}`" class="text-white">{{ place.phone }}</a>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- Other contact types (email etc.) -->
+                  <template v-else>
+                    <p 
+                      v-for="detail in info.details" 
+                      :key="detail"
+                      class="text-neutral-600 text-sm"
+                    >
+                      {{ detail }}
+                    </p>
+                  </template>
                 </div>
               </div>
             </div>
@@ -200,18 +251,19 @@ function toggleFaq(index: number) {
                 <UIcon name="i-lucide-clock" class="size-5 text-red-500" />
                 Business Hours
               </h3>
-              <div class="space-y-2 text-sm">
-                <div class="flex justify-between">
-                  <span class="text-neutral-400">Monday - Saturday</span>
-                  <span class="text-white">8:30 AM - 7:00 PM</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-neutral-400">Sunday</span>
-                  <span class="text-white">10:00 AM - 5:30 PM</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-neutral-400">Sunday</span>
-                  <span class="text-white">Closed</span>
+              <div class="space-y-3 text-sm">
+                <div v-for="loc in businessHours" :key="loc.name" class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start py-3 border-b border-neutral-800 last:border-b-0">
+                  <div class="text-neutral-400 font-medium">{{ loc.name }}</div>
+                  <div class="space-y-1 text-sm">
+                    <div class="flex justify-between sm:justify-end gap-4">
+                      <span class="text-neutral-400">{{ loc.weekdays.label }}</span>
+                      <span class="text-white font-medium">{{ loc.weekdays.time }}</span>
+                    </div>
+                    <div class="flex justify-between sm:justify-end gap-4">
+                      <span class="text-neutral-400">{{ loc.sunday.label }}</span>
+                      <span class="text-white font-medium">{{ loc.sunday.time }}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -320,30 +372,39 @@ function toggleFaq(index: number) {
       </div>
     </section>
     
-    <!-- Map Section -->
+    <!-- Branch Location Links -->
     <section class="py-16 bg-neutral-900">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-8">
-      <h2 class="text-2xl font-bold text-white mb-2">Find Us</h2>
-      <p class="text-neutral-400">Visit our store for in-person service and support</p>
-    </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-white mb-2">Visit a Branch</h2>
+          <p class="text-neutral-400">Select a location to open the branch in Google Maps.</p>
+        </div>
 
-    <!-- Responsive Map -->
-    <div class="w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-lg">
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793.7177221208935!2d-77.50945082481994!3d18.03829918296426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8edbbfa3941ca727%3A0x90876e6aff6cc3b!2sTechtron%20Live%20Phone%20Store!5e0!3m2!1sen!2sjm!4v1776790974795!5m2!1sen!2sjm"
-        class="w-full h-full border-0"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div v-for="branch in branchLocations" :key="branch.name">
+            <UButton
+              :to="branch.href"
+              variant="secondary"
+              color="neutral"
+              size="lg"
+              icon="i-lucide-map-pin"
+              class="w-full justify-start rounded-4xl px-8 py-10 text-left text-xl font-semibold overflow-hidden text-white"
+              :style="{
+                backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('${branch.bg}')`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+                backgroundBlendMode: 'overlay',
+                textShadow: '0 2px 14px rgba(0, 0, 0, 0.45)'
+              }"
+            >
+              {{ branch.label }}
+            </UButton>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  </div>
-
-  
-</section>
-    
     <!-- FAQs -->
     <section class="py-16">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -365,7 +426,7 @@ function toggleFaq(index: number) {
               <span class="text-white font-semibold pr-4">{{ faq.question }}</span>
               <UIcon 
                 :name="openFaq === index ? 'i-lucide-minus' : 'i-lucide-plus'" 
-                class="size-5 text-red-500 flex-shrink-0" 
+                class="size-5 text-red-500 shrink-0" 
               />
             </button>
             <div 
@@ -393,6 +454,7 @@ function toggleFaq(index: number) {
           color="primary" 
           size="lg"
           icon="i-lucide-phone"
+          to="tel:+18762081629"
         />
       </div>
     </section>

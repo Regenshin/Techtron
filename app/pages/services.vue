@@ -198,7 +198,9 @@ const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
                     variant="ghost"
                     block
                     class="mt-2"
+                    to="/services"
                   />
+                  
                 </div>
               </div>
             </div>

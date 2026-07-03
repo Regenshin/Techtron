@@ -199,22 +199,6 @@ onBeforeUnmount(() => {
       </div>
     </section>
     
-    <!-- Stats Section -->
-    <section class="py-12 bg-neutral-900 border-y border-neutral-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div 
-            v-for="stat in stats" 
-            :key="stat.label"
-            class="text-center"
-          >
-            <div class="text-3xl md:text-4xl font-bold text-red-500 mb-2">{{ stat.value }}</div>
-            <div class="text-neutral-400 text-sm">{{ stat.label }}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
     <!-- Services Section -->
     <section class="py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -287,8 +271,8 @@ onBeforeUnmount(() => {
     <!-- Why Choose Us Section -->
     <section class="py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
+        <div class="flex justify-center">
+          <div class="w-full max-w-2xl text-center">
             <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Why Choose Us</span>
             <h2 class="text-3xl md:text-4xl font-bold text-black mt-4 mb-6">
               Building Trust Through Technology
@@ -330,17 +314,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
           
-          <div class="relative">
-            <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 glow-red">
-              <img 
-                src="https://www.shutterstock.com/image-photo/confident-guy-happy-black-man-600nw-2522055013.jpg" 
-                alt="Techtron Live technician at work"
-                class="rounded-xl w-full h-auto"
-              />
-            </div>
-            <!-- Floating badge -->
-            
-          </div>
+          
         </div>
       </div>
     </section>

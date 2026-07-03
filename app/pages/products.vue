@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
+const samsungLogo = new URL('../assets/css/samsung-8.svg', import.meta.url).href
+const hpLogo = new URL('../assets/css/hp-hewlett-packard.svg', import.meta.url).href
+const lenovoLogo = new URL('../assets/css/lenovo-2.svg', import.meta.url).href
+const acerLogo = new URL('../assets/css/acer-ar21.svg', import.meta.url).href
+const asusLogo = new URL('../assets/css/asus-4.svg', import.meta.url).href
+
 useSeoMeta({
   title: 'Products - Techtron Live Limited',
   description: 'Shop the latest technology products including smartphones, laptops, tablets, solar panels, security cameras, and accessories.'
@@ -31,13 +37,11 @@ const categories = [
 ]
 
 const brandLogos = [
-  { name: 'Apple', src: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg' },
-  { name: 'Samsung', src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg' },
-  { name: 'HP', src: 'https://upload.wikimedia.org/wikipedia/commons/3/31/HP_logo_2012.svg' },
-  { name: 'Dell', src: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg' },
-  { name: 'Lenovo', src: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Lenovo-logo.svg' },
-  { name: 'Acer', src: 'https://upload.wikimedia.org/wikipedia/commons/3/31/Acer_2016_logo.svg' },
-  { name: 'Asus', src: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/ASUS_Logo.svg' }
+  { name: 'Samsung', src: samsungLogo },
+  { name: 'HP', src: hpLogo },
+  { name: 'Lenovo', src: lenovoLogo },
+  { name: 'Acer', src: acerLogo },
+  { name: 'Asus', src: asusLogo }
 ]
 
 const scrollingBrandLogos = computed(() => [...brandLogos, ...brandLogos])
@@ -466,8 +470,9 @@ const getBadgeColor = (badge: string | null) => {
             <!-- Image -->
             <div class="relative aspect-square bg-neutral-800 overflow-hidden">
               <img 
-                :src="product.image" 
+                :src="product.image || '/placeholder.svg'" 
                 :alt="product.name"
+                @error="(event: Event) => { const target = event.currentTarget as HTMLImageElement; target.src = '/placeholder.svg' }"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <UBadge 
@@ -611,12 +616,12 @@ const getBadgeColor = (badge: string | null) => {
             <div
               v-for="(brand, index) in scrollingBrandLogos"
               :key="brand.name + '-' + index"
-              class="flex-none min-w-44 items-center justify-center"
+              class="flex-none min-w-44 flex items-center justify-center"
             >
               <img
                 :src="brand.src"
                 :alt="brand.name"
-                class="h-16 object-contain grayscale opacity-80 transition duration-300 hover:opacity-100"
+                class="h-16 w-auto object-contain opacity-100 transition duration-300 hover:opacity-100"
               />
             </div>
           </div>

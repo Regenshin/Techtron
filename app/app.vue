@@ -105,10 +105,10 @@ const navItems = computed<NavigationMenuItem[]>(() => [
               </li>
             </ul>
             <div class="flex gap-3 mt-4">
-              <UButton icon="i-simple-icons-facebook" color="neutral" variant="ghost" size="sm" />
-              <UButton icon="i-simple-icons-x" color="neutral" variant="ghost" size="sm" />
-              <UButton icon="i-simple-icons-instagram" color="neutral" variant="ghost" size="sm" />
-              <UButton icon="i-simple-icons-linkedin" color="neutral" variant="ghost" size="sm" />
+              <UButton to="/contact" icon="i-simple-icons-facebook" color="neutral" variant="ghost" size="sm" />
+              <UButton to="/contact" icon="i-simple-icons-x" color="neutral" variant="ghost" size="sm" />
+              <UButton to="/contact" icon="i-simple-icons-instagram" color="neutral" variant="ghost" size="sm" />
+              <UButton to="/contact" icon="i-simple-icons-linkedin" color="neutral" variant="ghost" size="sm" />
             </div>
           </div>
         </div>

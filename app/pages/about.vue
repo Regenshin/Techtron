@@ -92,15 +92,6 @@ const values = [
   }
 ]
 
-const milestones = [
-  { year: '2019', title: 'Founded', description: 'Techtron Live Limited was established with a single repair shop.' },
-  { year: '2020', title: 'Expansion', description: 'Opened our second location and launched solar installation services.' },
-  { year: '2021', title: 'Growth', description: 'Expanded team to 25+ employees and added security systems division.' },
-  { year: '2022', title: 'Recognition', description: 'Awarded Best Tech Service Provider in the region.' },
-  { year: '2023', title: 'Innovation', description: 'Launched online store and nationwide delivery services.' },
-  { year: '2024', title: 'Future', description: 'Continuing to grow and serve more customers than ever.' }
-]
-
 const teamCarouselRef = ref<HTMLElement | null>(null)
 let teamAutoplayId: number | null = null
 const teamCount = leadershipTeam.length
@@ -331,52 +322,6 @@ onBeforeUnmount(() => {
                   />
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Timeline / Milestones -->
-    <section class="py-16 bg-neutral-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Our Journey</span>
-          <h2 class="text-3xl font-bold text-white mt-4 mb-4">Milestones</h2>
-        </div>
-        
-        <div class="relative">
-          <!-- Timeline line -->
-          <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-neutral-700" />
-          
-          <div class="space-y-8 lg:space-y-0">
-            <div 
-              v-for="(milestone, index) in milestones as Array<{ year: string; title: string; description: string }>" 
-              :key="milestone.year"
-              :class="[
-                'lg:flex lg:items-center lg:gap-8',
-                index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-              ]"
-            >
-              <div 
-                :class="[
-                  'lg:w-1/2 mb-4 lg:mb-8',
-                  index % 2 === 0 ? 'lg:text-right lg:pr-12' : 'lg:text-left lg:pl-12'
-                ]"
-              >
-                <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 inline-block">
-                  <span class="text-red-500 font-bold text-xl">{{ milestone.year }}</span>
-                  <h3 class="text-white font-semibold mt-1">{{ milestone.title }}</h3>
-                  <p class="text-neutral-400 text-sm mt-2">{{ milestone.description }}</p>
-                </div>
-              </div>
-              
-              <!-- Center dot (desktop) -->
-              <div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center justify-center">
-                <div class="w-4 h-4 bg-red-600 rounded-full ring-4 ring-neutral-900" />
-              </div>
-              
-              <div class="lg:w-1/2" />
             </div>
           </div>
         </div>
